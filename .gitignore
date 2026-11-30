@@ -1,0 +1,53 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js build output
+.next/
+out/
+dist/
+build/
+
+# Environment & Secrets (NEVER commit real credentials)
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Databases & Persistent Data Volumes (NEVER commit user records)
+prisma/*.db
+prisma/*.db-*
+*.sqlite
+*.sqlite3
+data/
+
+# Logs, Debug & Coverage
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+*.log
+coverage/
+test-results/
+playwright-report/
+
+# Local raw / pre-voiceover video recordings
+recordings/*.mp4
+recordings/*.webm
+
+# Superseded presentation drafts & archive (final deliverables live in MazdoorMitra_Final_Deliverables/)
+archive_obsolete_pitch_files/
+MazdoorMitra_Pitch_Deck.pdf
+MazdoorMitra_Round2_Pitch_Deck.pdf
+MazdoorMitra_Investor_Pitch.pdf
+MazdoorMitra_Investor_Pitch.pptx
+MazdoorMitra_Pitch_Speaker_Notes.docx
+MazdoorMitra_Business_Model_Assumptions.xlsx
+
+# OS & Editor Metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+~$*

@@ -1,0 +1,49 @@
+services:
+  mazdoormitra:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: mazdoormitra-app
+    ports:
+      - "${PORT:-3000}:3000"
+    environment:
+      NODE_ENV: production
+      HOSTNAME: 0.0.0.0
+      PORT: "3000"
+      DATABASE_URL: ${DOCKER_DATABASE_URL:-file:/app/data/dev.db}
+      AUTH_SECRET: ${AUTH_SECRET:-}
+      COOKIE_SECURE: ${COOKIE_SECURE:-false}
+      ALLOW_DEV_SEED: "false"
+      SEED_SAMPLE_ON_EMPTY: ${SEED_SAMPLE_ON_EMPTY:-true}
+      NEXT_PUBLIC_APP_NAME: ${NEXT_PUBLIC_APP_NAME:-MazdoorMitra}
+      NEXT_PUBLIC_APP_URL: ${NEXT_PUBLIC_APP_URL:-http://localhost:3000}
+      AI_PROVIDER: ${AI_PROVIDER:-auto}
+      XAI_API_KEY: ${XAI_API_KEY:-}
+      XAI_MODEL: ${XAI_MODEL:-grok-3-mini}
+      GROK_API_KEY: ${GROK_API_KEY:-}
+      GROK_MODEL: ${GROK_MODEL:-}
+      GROK_STT_MODEL: ${GROK_STT_MODEL:-}
+      GROK_TTS_VOICE: ${GROK_TTS_VOICE:-ara}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-}
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-llama3.2}
+      SARVAM_API_KEY: ${SARVAM_API_KEY:-}
+      BHASHINI_USER_ID: ${BHASHINI_USER_ID:-}
+      BHASHINI_API_KEY: ${BHASHINI_API_KEY:-}
+      BHASHINI_INFERENCE_URL: ${BHASHINI_INFERENCE_URL:-https://dhruva-api.bhashini.gov.in/services/inference/pipeline}
+      WHATSAPP_API_TOKEN: ${WHATSAPP_API_TOKEN:-}
+      WHATSAPP_PHONE_NUMBER_ID: ${WHATSAPP_PHONE_NUMBER_ID:-}
+      WHATSAPP_WEBHOOK_SECRET: ${WHATSAPP_WEBHOOK_SECRET:-}
+      WHATSAPP_VERIFY_TOKEN: ${WHATSAPP_VERIFY_TOKEN:-}
+      SMS_API_KEY: ${SMS_API_KEY:-}
+    volumes:
+      - mazdoormitra_data:/app/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:3000/api/health"]
+      interval: 30s
+      timeout: 5s
+      start_period: 25s
+      retries: 3
+
+volumes:
+  mazdoormitra_data:

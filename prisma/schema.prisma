@@ -1,0 +1,195 @@
+// MazdoorMitra Prisma Schema (Local Development: SQLite)
+// For production PostgreSQL deployment, see prisma/schema.postgresql.prisma and README.md.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  name         String
+  phone        String   @unique
+  email        String?
+  passwordHash String?
+  role         String   @default("WORKER") // "WORKER" | "CONTRACTOR" | "ADMIN"
+  language     String   @default("hi")
+  upiId        String?
+  trade        String?  // Mason, Helper, Painter, Electrician, Plumber, Labourer
+  firmName     String?  // Contractor firm/company name
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  workLogsAsWorker     WorkLog[]               @relation("WorkerLogs")
+  workLogsAsContractor WorkLog[]               @relation("ContractorLogs")
+  worksites            Worksite[]              @relation("ContractorWorksites")
+  languagePreference   UserLanguagePreference?
+}
+
+model UserLanguagePreference {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  language    String   @default("en")
+  dialect     String?
+  voiceGender String?  @default("auto")
+  speechRate  Float?   @default(0.95)
+  speechPitch Float?   @default(1.0)
+  updatedAt   DateTime @updatedAt
+
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+}
+
+model Worksite {
+  id           String    @id @default(cuid())
+  name         String
+  location     String?
+  contractorId String
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+
+  contractor   User      @relation("ContractorWorksites", fields: [contractorId], references: [id], onDelete: Cascade)
+  workLogs     WorkLog[]
+
+  @@index([contractorId])
+}
+
+model WorkLog {
+  id              String    @id @default(cuid())
+  slipId          String    @unique
+  workerId        String
+  contractorId    String
+  worksiteId      String?
+  workerName      String
+  contractorName  String
+  date            String    // YYYY-MM-DD
+  site            String    @default("General Site")
+  hours           Float     @default(8.0)
+  overtimeHours   Float     @default(0.0)
+  dailyRateInr    Float
+  overtimeInr     Float     @default(0.0)
+  advanceInr      Float     @default(0.0)
+  netDueInr       Float
+  audioUrl        String?
+  transcript      String
+  language        String    @default("hi-IN")
+  status          String    @default("PENDING") // PENDING, VERIFIED, DISPUTED, UNCONTESTED
+  disputeReason   String?
+  disputedRate    Float?
+  disputeNotes    String?
+  confirmedAt     DateTime?
+  disputedAt      DateTime?
+  createdAt       DateTime  @default(now())
+  updatedAt       DateTime  @updatedAt
+
+  worker          User      @relation("WorkerLogs", fields: [workerId], references: [id], onDelete: Cascade)
+  contractor      User      @relation("ContractorLogs", fields: [contractorId], references: [id], onDelete: Cascade)
+  worksite        Worksite? @relation(fields: [worksiteId], references: [id], onDelete: SetNull)
+  verifications   Verification[]
+  advances        Advance[]
+
+  @@index([workerId])
+  @@index([contractorId])
+  @@index([status])
+  @@index([date])
+}
+
+model Verification {
+  id              String   @id @default(cuid())
+  workLogId       String
+  contractorId    String
+  contractorName  String
+  action          String   // "CONFIRM", "DISPUTE", "AUTO_UNCONTESTED", "WORKER_ACCEPT", "WORKER_CONTEST"
+  originalNetDue  Float
+  adjustedNetDue  Float?
+  reason          String?
+  timestamp       DateTime @default(now())
+  auditMeta       String?
+
+  workLog         WorkLog  @relation(fields: [workLogId], references: [id], onDelete: Cascade)
+
+  @@index([workLogId])
+}
+
+model Advance {
+  id           String   @id @default(cuid())
+  workerId     String
+  contractorId String
+  workLogId    String?
+  amountInr    Float
+  date         String
+  reason       String?
+  createdAt    DateTime @default(now())
+
+  workLog      WorkLog? @relation(fields: [workLogId], references: [id], onDelete: SetNull)
+
+  @@index([workerId])
+  @@index([contractorId])
+}
+
+model Payment {
+  id             String   @id @default(cuid())
+  workerId       String
+  contractorId   String
+  workerName     String
+  contractorName String
+  amountInr      Float
+  date           String
+  method         String   @default("CASH") // CASH, UPI, BANK_TRANSFER
+  reference      String?
+  status         String   @default("RECORDED") // RECORDED, VERIFIED
+  notes          String?
+  createdAt      DateTime @default(now())
+
+  @@index([workerId])
+  @@index([contractorId])
+}
+
+model Notification {
+  id             String   @id @default(cuid())
+  recipientId    String
+  recipientName  String
+  recipientPhone String
+  type           String   @default("IN_APP") // IN_APP, WHATSAPP, SMS
+  title          String
+  message        String
+  status         String   @default("DELIVERED") // SENT, DELIVERED, READ
+  relatedSlipId  String?
+  createdAt      DateTime @default(now())
+
+  @@index([recipientId])
+}
+
+model Conversation {
+  id         String   @id @default(cuid())
+  workerId   String
+  sessionId  String
+  role       String
+  content    String
+  audioUrl   String?
+  intent     String?
+  entities   String?
+  language   String   @default("hi-IN")
+  createdAt  DateTime @default(now())
+
+  @@index([workerId])
+  @@index([sessionId])
+}
+
+model AuditLog {
+  id          String   @id @default(cuid())
+  entityType  String
+  entityId    String
+  action      String
+  actorId     String
+  actorRole   String
+  oldData     String?
+  newData     String?
+  timestamp   DateTime @default(now())
+
+  @@index([entityId])
+}
