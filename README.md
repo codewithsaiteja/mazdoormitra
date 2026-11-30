@@ -86,8 +86,6 @@ MazdoorMitra turns spoken shift updates into structured, timestamped, two-sided 
 ├── .env.example                   # Complete environment template with placeholder values
 ├── .dockerignore                  # Excludes node_modules, .env, local DBs from Docker context
 ├── .gitignore                     # Prevents committing .env, secrets, node_modules, local DBs
-├── DEMO_SCRIPT.md                 # Demonstration walkthrough script
-├── ROUND2_SUBMISSION.md           # Repository, Docker & verification checklist
 ├── docs/screenshots/              # Verified UI screenshots captured from running stack
 ├── prisma/
 │   ├── schema.prisma              # SQLite schema (User, WorkLog, Verification, Advance, Payment, etc.)
