@@ -11,10 +11,8 @@ build/
 
 # Environment & Secrets (NEVER commit real credentials)
 .env
-.env.local
-.env.development.local
-.env.test.local
-.env.production.local
+.env.*
+!.env.example
 
 # Databases & Persistent Data Volumes (NEVER commit user records)
 prisma/*.db
@@ -32,11 +30,9 @@ coverage/
 test-results/
 playwright-report/
 
-# Local raw / pre-voiceover video recordings
-recordings/*.mp4
-recordings/*.webm
-
-# Superseded presentation drafts & archive (final deliverables live in MazdoorMitra_Final_Deliverables/)
+# Local media & submission deliverables (kept outside the application repo)
+recordings/
+MazdoorMitra_Final_Deliverables/
 archive_obsolete_pitch_files/
 MazdoorMitra_Pitch_Deck.pdf
 MazdoorMitra_Round2_Pitch_Deck.pdf

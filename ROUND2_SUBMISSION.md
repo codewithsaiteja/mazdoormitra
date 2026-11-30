@@ -33,8 +33,8 @@
 
 ## 4. Supporting Submission Materials
 
-- [x] YouTube Demo Script: [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md) (~4 minute walkthrough across voice recording, calculation confirmation, ledger/PDF export, and contractor verification)
-- [x] Final Deliverables Kit: [`MazdoorMitra_Final_Deliverables/`](MazdoorMitra_Final_Deliverables/) (authoritative single final pitch PDF [`MazdoorMitra_Final_Pitch.pdf`](MazdoorMitra_Final_Deliverables/MazdoorMitra_Final_Pitch.pdf), editable PPTX, speaker notes DOCX, dynamic Excel workbook & audit review report)
+- [x] Demo Script: [`DEMO_SCRIPT.md`](DEMO_SCRIPT.md) (walkthrough covering voice/fallback recording, calculation confirmation, ledger/PDF export, and contractor verification)
+- [x] Submission Deliverables Isolation: Pitch PDF/PPTX, speaker notes, business-model workbook, and raw video recordings are retained locally outside the Git application repository (excluded via `.gitignore`) so the repository stays clean for code review and Docker builds.
 
 ## 5. Documented Limitations
 

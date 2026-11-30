@@ -86,13 +86,13 @@ MazdoorMitra turns spoken shift updates into structured, timestamped, two-sided 
 ├── .env.example                   # Complete environment template with placeholder values
 ├── .dockerignore                  # Excludes node_modules, .env, local DBs from Docker context
 ├── .gitignore                     # Prevents committing .env, secrets, node_modules, local DBs
-├── DEMO_SCRIPT.md                 # 3–5 minute YouTube demo script
-├── ROUND2_SUBMISSION.md           # Round 2 GitHub, Docker & Pitch Deck checklist
-├── MazdoorMitra_Final_Deliverables/ # Final audited pitch deck PDF/PPTX, speaker notes, workbook & review report
+├── DEMO_SCRIPT.md                 # Demonstration walkthrough script
+├── ROUND2_SUBMISSION.md           # Repository, Docker & verification checklist
 ├── docs/screenshots/              # Verified UI screenshots captured from running stack
 ├── prisma/
 │   ├── schema.prisma              # SQLite schema (User, WorkLog, Verification, Advance, Payment, etc.)
 │   └── schema.postgresql.prisma   # Production PostgreSQL schema
+├── supabase/schema.sql            # Standalone SQL schema reference
 ├── public/                        # Approved MazdoorMitra logo and emblem assets
 ├── src/
 │   ├── app/
@@ -121,6 +121,8 @@ MazdoorMitra turns spoken shift updates into structured, timestamped, two-sided 
 ---
 
 ## 7. Quick Start with Docker Compose (Recommended)
+
+**Prerequisites:** Docker Desktop / Docker Engine (`docker compose`) — or `Node.js 20+` and `npm` if running without containers.
 
 MazdoorMitra starts cleanly on a fresh clone **without needing a `.env` file or any external API keys**:
 
@@ -152,8 +154,8 @@ To verify or explore **demo / sample development credentials** immediately in a 
 ## 8. Local Development Setup (Without Docker)
 
 ```bash
-# 1. Install dependencies
-npm install
+# 1. Install dependencies from package-lock.json
+npm ci
 
 # 2. Optional: create .env from template
 cp .env.example .env
@@ -181,7 +183,7 @@ node tests/integrationTest.js  # Full API, auth, RBAC, i18n & audit suite (dev/t
 
 ## 9. Environment Variables
 
-All environment variables are configured via `.env` (see [`.env.example`](file:///e:/Mazdoor%20Mitra/.env.example)) or shell environment. **Never place secrets inside `NEXT_PUBLIC_*` variables or commit `.env` to Git.**
+All environment variables are configured via `.env` (see [`.env.example`](.env.example)) or shell environment. **Never place secrets inside `NEXT_PUBLIC_*` variables or commit `.env` to Git.**
 
 | Variable | Required? | Purpose | Default / Behavior if Missing |
 |---|---|---|---|
@@ -268,3 +270,14 @@ XAI_MODEL="grok-3-mini"
 - Native server-side Sarvam AI / Bhashini STT & TTS streaming keys for low-connectivity regional dialects.
 - Contractor bulk multi-slip approval and weekly payout reconciliation exports in PostgreSQL multi-site deployments.
 - Human professional translation review and regional dialect expansion across all 22 Eighth Schedule Indian languages.
+
+---
+
+## 17. Team MazdoorMitra
+
+- **Sai Teja — Product Lead:** Product direction, overall product workflow and requirements, worker and contractor experience, product planning and presentation coordination, Docker Compose setup.
+- **Irfan — Frontend Developer:** Frontend implementation, Next.js / React user interface, responsive screens and `Bolo` interface, frontend integration.
+- **Sai Kiran — Backend Developer:** Backend implementation, API routes and Prisma / database layer, wage calculation and ledger logic, contractor verification and audit history.
+- *Shared team responsibilities: Integration, testing, deployment, and demo preparation.*
+
+*(Pitch decks, speaker notes, video recordings, and financial worksheets are kept outside the application Git repository.)*
